@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AVINTAGE · Rock Clásico + Pop en Español</title>
+<meta name="theme-color" content="#121212">
+<meta name="description" content="Portal de setlists, repertorio y guías de AVINTAGE.">
+
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AVINTAGE">
+
+<style>
+/* ══════ ESTILOS VINTAGE ══════ */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
+:root{
+  --bg-deep:#0a0a0a;
+  --bg-mid:#161616;
+  --gold:#d4af37;
+  --gold-light:#f3e5ab;
+  --text:#e0d8c8;
+  --sub:#9e9582;
+  --card:rgba(30, 30, 30, 0.85);
+  --border:#3a3226;
+  --ing:#8b0000;
+  --esp:#b8860b;
+}
+
+html{-webkit-text-size-adjust:100%}
+
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  min-height:100vh; color:var(--text);
+  padding:14px 10px 44px; line-height:1.4; overflow-x:hidden;
+  background: linear-gradient(160deg, #0a0a0a 0%, #1a1510 50%, #0a0a0a 100%);
+}
+
+/* ══════ HEADER ══════ */
+.wrap{max-width:880px;margin:0 auto}
+.top{
+  position:relative; background:linear-gradient(135deg, rgba(20,15,10,.95), rgba(10,5,0,.95));
+  border:1.5px solid var(--gold); border-radius:16px; padding:14px 16px;
+  display:flex; align-items:center; gap:13px; box-shadow:0 8px 30px rgba(0,0,0,.8), 0 0 15px rgba(212,175,55,.15);
+  margin-bottom:12px;
+}
+.logo{
+  width:60px;height:60px;border-radius:50%;flex:0 0 auto; object-fit:cover;
+  border:2px solid var(--gold); box-shadow:0 0 15px rgba(212,175,55,.4);
+}
+.brand h1{
+  font-family:Georgia,serif; font-size:1.3rem; color:var(--gold);
+  letter-spacing:2px; line-height:1.1; text-shadow:0 2px 5px rgba(0,0,0,.8);
+}
+.brand p{font-size:.72rem;color:var(--sub);letter-spacing:1px;margin-top:3px;font-weight:700}
+
+/* ══════ MODOS ══════ */
+.modos{display:flex;gap:6px;margin-bottom:12px}
+.modos button{
+  flex:1;padding:9px 8px;border-radius:8px;border:1px solid var(--border);
+  background:rgba(255,255,255,.03); color:var(--text); font-size:.78rem; font-weight:800; cursor:pointer; transition:.2s;
+}
+.modos button.on{
+  background:var(--gold); color:#000; border-color:var(--gold-light);
+  box-shadow:0 0 15px rgba(212,175,55,.3);
+}
+
+/* ══════ PROGRESO Y HERRAMIENTAS ══════ */
+.global{
+  background:var(--card); border-radius:10px; padding:11px 15px;
+  display:flex; align-items:center; gap:11px; border:1px solid var(--border); margin-bottom:12px;
+}
+.global .lbl{font-size:.68rem;font-weight:800;color:var(--gold);text-transform:uppercase;}
+.global .num{font-size:.76rem;font-weight:900;color:var(--gold-light);}
+.bar{flex:1;height:8px;background:rgba(255,255,255,.1);border-radius:20px;overflow:hidden;}
+.bar>i{display:block;height:100%;width:0;background:var(--gold);border-radius:20px;transition:width .35s ease;}
+
+.tools{display:flex;gap:8px;margin-bottom:14px;}
+.tool-btn{
+  flex:1;padding:10px;border-radius:8px;border:1px solid var(--border);
+  background:rgba(255,255,255,.03); color:var(--gold); font-size:.8rem; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:5px;
+}
+.tool-btn:hover{background:rgba(212,175,55,.1);border-color:var(--gold)}
+
+/* ══════ SETLISTS ══════ */
+.h2{font-family:Georgia,serif;font-size:1.1rem;color:var(--gold);margin:16px 0 10px;}
+.sl-card{
+  background:var(--card); border-radius:12px; padding:14px 16px; margin-bottom:10px;
+  border:1px solid var(--border); border-left:4px solid var(--gold);
+  cursor:pointer; display:flex; align-items:center; gap:13px; transition:.2s;
+}
+.sl-card:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(0,0,0,.5);background:rgba(40,40,40,.9)}
+.sl-icono{font-size:1.5rem;width:45px;height:45px;display:grid;place-items:center;background:rgba(212,175,55,.1);border-radius:8px;}
+.sl-info{flex:1;}
+.sl-nombre{font-size:.95rem;font-weight:900;color:var(--gold-light);}
+.sl-meta{font-size:.7rem;color:var(--sub);margin-top:2px;}
+.sl-num{font-size:1.1rem;font-weight:900;color:var(--gold);background:rgba(212,175,55,.15);padding:4px 12px;border-radius:20px;}
+
+/* ══════ CANCIONES ══════ */
+.band-section{margin-bottom:20px;}
+.band-head{
+  padding:10px 14px; border-radius:8px; margin-bottom:10px; font-weight:900; display:flex; justify-content:space-between; align-items:center;
+  background: linear-gradient(90deg, rgba(212,175,55,.15), transparent); border-left: 3px solid var(--gold);
+}
+.band-head.ing{border-left-color: #cc3333;}
+.band-head.esp{border-left-color: var(--esp);}
+
+.song{
+  display:flex; align-items:center; gap:10px; background:var(--card);
+  border-radius:8px; padding:10px; margin-bottom:8px; border:1px solid var(--border);
+}
+.song.listo{background:linear-gradient(90deg, rgba(212,175,55,.1), rgba(0,0,0,0));}
+.chk{
+  width:26px;height:26px;border-radius:50%;border:2px solid var(--sub);background:transparent;color:transparent;
+  font-size:.8rem;font-weight:900;cursor:pointer;display:grid;place-items:center;
+}
+.chk.on{background:var(--gold);border-color:var(--gold);color:#000;}
+
+.song-info{flex:1;min-width:0;}
+.song-t{font-size:.85rem;font-weight:800;color:#fff;}
+.song-b{font-size:.65rem;color:var(--sub);font-weight:700;}
+
+/* ══════ BOTONES DE ACCIÓN (AQUÍ ESTÁ LA MAGIA) ══════ */
+.acts{display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end; max-width:180px;}
+.mini{
+  width:30px;height:30px;border-radius:6px;border:1px solid var(--border);
+  display:grid;place-items:center;font-size:.85rem;cursor:pointer;
+  text-decoration:none; background:rgba(0,0,0,.3); color:var(--text); transition:.2s;
+}
+.mini:hover{background:var(--gold); color:#000; border-color:var(--gold);}
+.mini.bajo { color: #ff8a3d; border-color: #ff8a3d; }
+.mini.guia { color: #00d9ff; border-color: #00d9ff; }
+.mini.sec  { color: #a855f7; border-color: #a855f7; }
+.mini.mp3  { color: #39ff88; border-color: #39ff88; }
+
+/* ══════ MODAL Y BOTONES GENERALES ══════ */
+.btn-prim{
+  width:100%; background:linear-gradient(135deg, var(--gold), #b8860b); color:#000;
+  border:none; padding:14px; border-radius:8px; font-weight:900; font-size:.9rem; cursor:pointer; margin-top:8px;
+}
+.modal-root{position:fixed;inset:0;display:none;z-index:999}
+.modal-root.open{display:block}
+.modal-bg{position:absolute;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(4px);}
+.modal{
+  position:relative;max-width:560px;margin:26px auto;background:#1a1a1a;border-radius:16px;
+  max-height:calc(100vh - 52px);display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--gold);
+}
+.modal-head{display:flex;padding:15px;background:linear-gradient(135deg, rgba(212,175,55,.2), transparent);}
+.mh-title{font-size:1rem;font-weight:900;color:var(--gold);}
+.mh-sub{font-size:.72rem;color:var(--sub);}
+.x{margin-left:auto;background:transparent;border:none;color:var(--gold);font-size:1.2rem;cursor:pointer;}
+.modal-body{padding:15px;overflow-y:auto;}
+.field{margin-bottom:12px;}
+.field label{display:block;font-size:.75rem;font-weight:900;color:var(--gold);margin-bottom:5px;}
+.field input,.field select,.field textarea{
+  width:100%;padding:10px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:#fff;font-family:inherit;
+}
+.row{display:flex;gap:8px;margin-top:12px;}
+.btn{flex:1;padding:10px;border-radius:8px;font-weight:800;cursor:pointer;border:none;}
+.btn-sec{background:rgba(255,255,255,.1);color:#fff;}
+.btn-prim2{background:var(--gold);color:#000;}
+
+/* MODALES DE AVISOS */
+.aviso{
+  display:none;position:fixed;top:14px;left:50%;transform:translateX(-50%);
+  background:var(--gold);color:#000;padding:10px 24px;border-radius:30px;font-weight:900;font-size:.85rem;z-index:3000;
+}
+.aviso.show{display:block;}
+
+@media(max-width:650px){
+  .acts{max-width:100%; justify-content:flex-start; margin-top:5px;}
+  .song{flex-wrap:wrap;}
+  .song-info{width:calc(100% - 40px);}
+}
+</style>
+</head>
+<body>
+
+<div class="aviso" id="aviso">Listo</div>
+
+<div class="wrap">
+  <!-- ══════ HOME ══════ -->
+  <div id="view-home">
+    <header class="top">
+      <img src="logo-avintage.jpg" alt="AVINTAGE" class="logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+      <div class="logo" style="display:none; background:var(--gold); color:#000; font-family:Georgia; font-weight:900; font-size:1.5rem; place-items:center;">A</div>
+      <div class="brand">
+        <h1>AVINTAGE</h1>
+        <p>Rock Clásico + Pop en Español</p>
+      </div>
+    </header>
+
+    <div class="modos">
+      <button class="on" onclick="cambiarModo('noche')">🌙 Noche</button>
+      <button onclick="cambiarModo('dia')">☀️ Día</button>
+    </div>
+
+    <div class="global">
+      <span class="lbl">Avance</span>
+      <div class="bar"><i id="globalFill"></i></div>
+      <span class="num" id="globalTxt">0/0</span>
+    </div>
+
+    <div class="tools">
+      <button class="tool-btn" onclick="compartirAvance()">📤 Compartir avance</button>
+      <button class="tool-btn" onclick="abrirModalImportar()">📥 Importar</button>
+    </div>
+
+    <h2 class="h2">🎵 Nuestros Setlists</h2>
+    <div id="lista-setlists"></div>
+
+    <button class="btn-prim" onclick="abrirNuevoSetlist()">➕ Crear nuevo setlist</button>
+  </div>
+
+  <!-- ══════ DETAIL ══════ -->
+  <div id="view-detail" hidden>
+    <button class="btn-prim" style="width:auto; margin-bottom:12px; background:transparent; border:1px solid var(--gold); color:var(--gold);" onclick="volverHome()">← Volver a setlists</button>
+    <div id="detail-content"></div>
+  </div>
+</div>
+
+<!-- ══════ MODAL NUEVO SETLIST ══════ -->
+<div class="modal-root" id="modal-nuevo">
+  <div class="modal-bg" onclick="closeModal('modal-nuevo')"></div>
+  <div class="modal">
+    <div class="modal-head"><div><div class="mh-title">Nuevo setlist</div></div><button class="x" onclick="closeModal('modal-nuevo')">✕</button></div>
+    <div class="modal-body">
+      <div class="field"><label>Tipo</label><select id="ns-tipo"><option value="ensayo">🎤 Ensayo</option><option value="show">🎉 Show</option><option value="otro">🎵 Otro</option></select></div>
+      <div class="field"><label>Nombre</label><input id="ns-nombre" type="text" placeholder="Ej: Tocada 1"></div>
+      <div class="field"><label>Fecha (opcional)</label><input id="ns-fecha" type="date"></div>
+      <div class="row"><button class="btn btn-sec" onclick="closeModal('modal-nuevo')">Cancelar</button><button class="btn btn-prim2" onclick="crearSetlist()">✅ Crear</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ MODAL PICKER ══════ -->
+<div class="modal-root" id="modal-picker">
+  <div class="modal-bg" onclick="closeModal('modal-picker')"></div>
+  <div class="modal">
+    <div class="modal-head"><div><div class="mh-title">Agregar canciones</div></div><button class="x" onclick="closeModal('modal-picker')">✕</button></div>
+    <div class="modal-body">
+      <input class="field" id="picker-buscar" type="search" placeholder="🔍 Buscar canción...">
+      <div id="picker-lista"></div>
+      <div class="row"><button class="btn btn-sec" onclick="closeModal('modal-picker')">Cancelar</button><button class="btn btn-prim2" onclick="confirmarPicker()">✅ Guardar</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   CANCIONES · LISTA COMPLETA (80 TEMAS)
+   ═══════════════════════════════════════════════════════════ */
+const CANCIONES = [
+  // --- INGLÉS ---
+  { id:'ac-dc-highway-to-hell', t:'Highway To Hell', b:'AC/DC', bc:'ing' },
+  { id:'al-corley-square-rooms', t:'Square Rooms', b:'AL CORLEY', bc:'ing' },
+  { id:'audioslave-like-a-stone', t:'Like A Stone', b:'AUDIOSLAVE', bc:'ing' },
+  { id:'billy-idol-mony-mony', t:'Mony, Mony', b:'BILLY IDOL', bc:'ing' },
+  { id:'billy-idol-la-woman', t:'L.A. Woman', b:'BILLY IDOL', bc:'ing' },
+  { id:'billy-idol-its-my-life', t:"It's My Life", b:'BILLY IDOL', bc:'ing' },
+  { id:'creedence-have-you-ever-seen-the-rain', t:'Have You Ever Seen The Rain', b:'CREEDENCE', bc:'ing' },
+  { id:'deep-purple-smoke-on-the-water', t:'Smoke On The Water', b:'DEEP PURPLE', bc:'ing' },
+  { id:'dire-straits-money-for-nothing', t:'Money For Nothing', b:'DIRE STRAITS', bc:'ing' },
+  { id:'eric-clapton-cocaine', t:'Cocaine', b:'ERIC CLAPTON', bc:'ing' },
+  { id:'gary-moore-still-got-the-blues', t:'Still Got The Blues', b:'GARY MOORE', bc:'ing' },
+  { id:'greg-kihn-band-break-up-song', t:'Break Up Song', b:'GREG KIHN BAND', bc:'ing' },
+  { id:'guns-and-roses-sweet-child-o-mine', t:"Sweet Child O'mine", b:'GUNS & ROSES', bc:'ing' },
+  { id:'ides-of-march-vehicle', t:'Vehicle', b:'IDES OF MARCH', bc:'ing' },
+  { id:'jimi-hendrix-purple-haze', t:'Purple Haze', b:'JIMI HENDRIX', bc:'ing' },
+  { id:'joan-jett-i-love-rock-and-roll', t:'I Love Rock And Roll', b:'JOAN JETT', bc:'ing' },
+  { id:'kiss-rock-and-roll-all-night', t:'Rock And Roll All Night', b:'KISS', bc:'ing' },
+  { id:'lenny-kravitz-again', t:'Again', b:'LENNY KRAVITZ', bc:'ing' },
+  { id:'lenny-kravitz-are-you-gonna-go-my-way', t:'Are You Gonna Go My Way', b:'LENNY KRAVITZ', bc:'ing' },
+  { id:'metallica-enter-sandman', t:'Enter Sandman', b:'METALLICA', bc:'ing' },
+  { id:'pearl-jam-yellow-led-better', t:'Yellow Led Better', b:'PEARL JAM', bc:'ing' },
+  { id:'pink-floyd-another-brick-in-the-wall', t:'Another Brick In The Wall', b:'PINK FLOYD', bc:'ing' },
+  { id:'poison-every-rose-has-its-thorn', t:'Every Rose Has Its Thorn', b:'POISON', bc:'ing' },
+  { id:'queen-i-want-to-break-free', t:'I Want To Break Free', b:'QUEEN', bc:'ing' },
+  { id:'radiohead-creep', t:'Creep', b:'RADIOHEAD', bc:'ing' },
+  { id:'rob-thomas-santana-smooth', t:'Smooth', b:'ROB THOMAS & SANTANA', bc:'ing' },
+  { id:'robbie-williams-angels', t:'Angels', b:'ROBBIE WILLIAMS', bc:'ing' },
+  { id:'robbie-williams-feel', t:'Feel', b:'ROBBIE WILLIAMS', bc:'ing' },
+  { id:'santana-europa', t:'Europa', b:'SANTANA', bc:'ing' },
+  { id:'santana-evil-ways', t:'Evil Ways', b:'SANTANA', bc:'ing' },
+  { id:'simple-minds-dont-you', t:"Don't You", b:'SIMPLE MINDS', bc:'ing' },
+  { id:'stepenwolf-born-to-be-wild', t:'Born To Be Wild', b:'STEPENWOLF', bc:'ing' },
+  { id:'the-calling-wherever-you-will-go', t:'Wherever You Will Go', b:'THE CALLING', bc:'ing' },
+  { id:'the-cream-sunshine-of-your-love', t:'Sunshine Of Your Love', b:'THE CREAM', bc:'ing' },
+  { id:'the-doors-love-me-two-times', t:'Love Me Two Times', b:'THE DOORS', bc:'ing' },
+  { id:'the-doors-road-house-blues', t:'Road House Blues', b:'THE DOORS', bc:'ing' },
+  { id:'u2-one', t:'One', b:'U2', bc:'ing' },
+  { id:'u2-pride-in-the-name-of-love', t:'Pride (In The Name Of Love)', b:'U2', bc:'ing' },
+  { id:'u2-with-or-without-you', t:'With Or Without You', b:'U2', bc:'ing' },
+  { id:'van-halen-you-really-got-me', t:'You Really Got Me', b:'VAN HALEN', bc:'ing' },
+  { id:'whitesnake-is-this-love', t:'Is This Love', b:'WHITESNAKE', bc:'ing' },
+  { id:'zz-top-sharp-dressed-man', t:'Sharp Dressed Man', b:'ZZ TOP', bc:'ing' },
+  { id:'zz-top-la-grange', t:'La Grange', b:'ZZ TOP', bc:'ing' },
+
+  // --- ESPAÑOL ---
+  { id:'benny-ibarra-ciclo', t:'Ciclo', b:'BENNY IBARRA', bc:'esp' },
+  { id:'caifanes-aqui-no-es-asi', t:'Aqui No Es Asi', b:'CAIFANES', bc:'esp' },
+  { id:'caifanes-no-dejes-que', t:'No Dejes Que', b:'CAIFANES', bc:'esp' },
+  { id:'caifanes-la-negra-tomasa', t:'La Negra Tomasa', b:'CAIFANES', bc:'esp' },
+  { id:'caifanes-te-lo-pido-por-favor', t:'Te Lo Pido Por Favor', b:'CAIFANES', bc:'esp' },
+  { id:'caos-la-planta', t:'La Planta', b:'CAOS', bc:'esp' },
+  { id:'el-tri-ado', t:'Ado', b:'EL TRI', bc:'esp' },
+  { id:'el-tri-triste-cancion', t:'Triste Cancion', b:'EL TRI', bc:'esp' },
+  { id:'enanitos-verdes-lamento-boliviano', t:'Lamento Boliviano', b:'ENANITOS VERDES', bc:'esp' },
+  { id:'enanitos-verdes-guitarras-blancas', t:'Guitarras Blancas', b:'ENANITOS VERDES', bc:'esp' },
+  { id:'enanitos-verdes-la-muralla', t:'La Muralla', b:'ENANITOS VERDES', bc:'esp' },
+  { id:'enanitos-verdes-tu-carcel', t:'Tu Carcel', b:'ENANITOS VERDES', bc:'esp' },
+  { id:'enanitos-verdes-luz-de-dia', t:'Luz De Dia', b:'ENANITOS VERDES', bc:'esp' },
+  { id:'erick-rubin-cuando-mueres-por-alguien', t:'Cuando Mueres Por Alguien', b:'ERICK RUBIN', bc:'esp' },
+  { id:'heroes-del-silencio-la-chispa-adecuada', t:'La Chispa Adecuada', b:'HEROES DEL SILENCIO', bc:'esp' },
+  { id:'heroes-del-silencio-maldito-duende', t:'Maldito Duende', b:'HEROES DEL SILENCIO', bc:'esp' },
+  { id:'heroes-del-silencio-entre-dos-tierras', t:'Entre Dos Tierras', b:'HEROES DEL SILENCIO', bc:'esp' },
+  { id:'jarabe-de-palo-el-lado-oscuro', t:'El Lado Oscuro', b:'JARABE DE PALO', bc:'esp' },
+  { id:'jarabe-de-palo-la-flaca', t:'La Flaca', b:'JARABE DE PALO', bc:'esp' },
+  { id:'la-cuca-el-son-del-dolor', t:'El Son Del Dolor', b:'LA CUCA', bc:'esp' },
+  { id:'la-ley-el-duelo', t:'El Duelo', b:'LA LEY', bc:'esp' },
+  { id:'la-maldita-vecindad-kumbala', t:'Kumbala', b:'LA MALDITA VECINDAD', bc:'esp' },
+  { id:'la-union-lobo-hombre-en-paris', t:'Lobo Hombre En Paris', b:'LA UNION', bc:'esp' },
+  { id:'los-amantes-de-lola-beber-de-tu-sangre', t:'Beber De Tu Sangre', b:'LOS AMANTES DE LOLA', bc:'esp' },
+  { id:'mana-rayando-el-sol', t:'Rayando El Sol', b:'MANA', bc:'esp' },
+  { id:'mana-santana-corazon-espinao', t:'Corazon Espinao', b:'MANA & SANTANA', bc:'esp' },
+  { id:'miguel-mateos-cuando-seas-grande', t:'Cuando Seas Grande', b:'MIGUEL MATEOS', bc:'esp' },
+  { id:'miguel-mateos-es-tan-facil-romper-un-corazon', t:'Es Tan Facil Romper Un Corazon', b:'MIGUEL MATEOS', bc:'esp' },
+  { id:'miguel-mateos-atado-a-un-sentimiento', t:'Atado A Un Sentimiento', b:'MIGUEL MATEOS', bc:'esp' },
+  { id:'miguel-rios-no-voy-en-tren', t:'No Voy En Tren', b:'MIGUEL RIOS', bc:'esp' },
+  { id:'miguel-rios-santa-lucia', t:'Santa Lucia', b:'MIGUEL RIOS', bc:'esp' },
+  { id:'rostros-ocultos-el-final', t:'El Final', b:'ROSTROS OCULTOS', bc:'esp' },
+  { id:'santana-oye-como-va', t:'Oye Como Va', b:'SANTANA', bc:'esp' },
+  { id:'soda-stereo-persiana-americana', t:'Persiana Americana', b:'SODA STEREO', bc:'esp' },
+  { id:'soda-stereo-musica-ligera', t:'Musica Ligera', b:'SODA STEREO', bc:'esp' },
+  { id:'timbiriche-con-todos-menos-conmigo', t:'Con Todos Menos Conmigo', b:'TIMBIRICHE', bc:'esp' },
+  { id:'timbiriche-amame-hasta-con-los-dientes', t:'Amame Hasta Con Los Dientes', b:'TIMBIRICHE', bc:'esp' }
+];
+
+const SONG_MAP = {};
+CANCIONES.forEach(s => SONG_MAP[s.id] = s);
+
+const OFICIAL_IDS = CANCIONES.map(s => s.id);
+
+/* ═══════════════════════════════════════════════════════════
+   STATE
+   ═══════════════════════════════════════════════════════════ */
+const KEY = 'avintage-portal-v1';
+
+function initialState(){
+  return {
+    modo: 'noche',
+    setlists: [
+      {
+        id: 'oficial', nombre: 'Setlist Oficial', tipo: 'oficial', fecha: '',
+        canciones: [...OFICIAL_IDS], checks: {}
+      }
+    ]
+  };
+}
+
+let state = load();
+
+function load(){
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return initialState();
+    const p = JSON.parse(raw);
+    const base = initialState();
+    return {
+      modo: p.modo || 'noche',
+      setlists: Array.isArray(p.setlists) && p.setlists.length ? p.setlists : base.setlists
+    };
+  } catch(e){ return initialState(); }
+}
+
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+
+function avisar(txt){
+  const el = document.getElementById('aviso');
+  el.textContent = txt; el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2000);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   HOME Y SETLISTS
+   ═══════════════════════════════════════════════════════════ */
+function renderHome(){
+  const cont = document.getElementById('lista-setlists');
+  if (!state.setlists.length){
+    cont.innerHTML = '<div style="text-align:center;padding:20px;color:var(--sub);">Sin setlists</div>';
+    return;
+  }
+  cont.innerHTML = state.setlists.map(sl => {
+    const total = sl.canciones.length;
+    const hechas = sl.canciones.filter(id => sl.checks[id]).length;
+    const emoji = sl.tipo === 'oficial' ? '🎯' : sl.tipo === 'show' ? '🎉' : '🎤';
+    return `
+      <div class="sl-card" onclick="abrirSetlist('${sl.id}')">
+        <div class="sl-icono">${emoji}</div>
+        <div class="sl-info">
+          <div class="sl-nombre">${sl.nombre}</div>
+          <div class="sl-meta">${sl.fecha ? '📅 ' + sl.fecha + ' · ' : ''}${hechas} de ${total} listas</div>
+        </div>
+        <div class="sl-num">${total}</div>
+      </div>
+    `;
+  }).join('');
+  refreshGlobal();
+}
+
+function refreshGlobal(){
+  let total = 0, hechas = 0;
+  state.setlists.forEach(sl => {
+    total += sl.canciones.length;
+    hechas += sl.canciones.filter(id => sl.checks[id]).length;
+  });
+  const pct = total ? Math.round(hechas / total * 100) : 0;
+  document.getElementById('globalFill').style.width = pct + '%';
+  document.getElementById('globalTxt').textContent = hechas + '/' + total + ' · ' + pct + '%';
+}
+
+let currentSetlistId = null;
+
+function abrirSetlist(id){
+  currentSetlistId = id;
+  document.getElementById('view-home').hidden = true;
+  document.getElementById('view-detail').hidden = false;
+  renderDetail();
+  window.scrollTo({top:0, behavior:'instant'});
+}
+
+function volverHome(){
+  currentSetlistId = null;
+  document.getElementById('view-detail').hidden = true;
+  document.getElementById('view-home').hidden = false;
+  renderHome();
+  window.scrollTo({top:0, behavior:'instant'});
+}
+
+function getSL(id){ return state.setlists.find(s => s.id === id); }
+
+/* ═══════════════════════════════════════════════════════════
+   RENDER DE CANCIONES CON TODOS LOS BOTONES
+   ═══════════════════════════════════════════════════════════ */
+function renderSongsList(songIds, sl){
+  return songIds.map(id => {
+    const s = SONG_MAP[id];
+    if (!s) return '';
+    const on = !!sl.checks[id];
+
+    // Enlaces a YouTube automáticos (para que no tengas que llenar nada)
+    const ytBase = 'https://www.youtube.com/results?search_query=';
+    const linkOrig = ytBase + encodeURIComponent(s.b + ' ' + s.t + ' official audio');
+    const linkSec  = ytBase + encodeURIComponent(s.b + ' ' + s.t + ' backing track');
+    
+    // Ruta de los archivos locales (tendrás que subir estas carpetas)
+    const linkBajo = `guias-bajo/${id}.html`;
+    const linkGuia = `guias/${id}.html`;
+    const linkLetra = `letras/${id}.html`;
+    const linkMp3 = `mp3/${id}.mp3`;
+
+    return `
+      <div class="song ${on ? 'listo' : ''}">
+        <button class="chk ${on ? 'on' : ''}" onclick="toggleCheck('${id}')">${on ? '✓' : ''}</button>
+        <div class="song-info">
+          <div class="song-t">${s.t}</div>
+          <div class="song-b">${s.b}</div>
+        </div>
+        <div class="acts">
+          <a class="mini" href="${linkLetra}" target="_blank" title="Letra">📄</a>
+          <a class="mini bajo" href="${linkBajo}" target="_blank" title="Guía de Bajo">🎸</a>
+          <a class="mini guia" href="${linkGuia}" target="_blank" title="Guía Musical">🎼</a>
+          <a class="mini sec" href="${linkSec}" target="_blank" title="Secuencia">🎹</a>
+          <a class="mini" href="${linkOrig}" target="_blank" title="Video Original">▶</a>
+          <a class="mini mp3" href="${linkMp3}" target="_blank" title="Descargar MP3">🎵</a>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderDetail(){
+  const sl = getSL(currentSetlistId);
+  if (!sl){ volverHome(); return; }
+
+  const total = sl.canciones.length;
+  const hechas = sl.canciones.filter(id => sl.checks[id]).length;
+  const pct = total ? Math.round(hechas / total * 100) : 0;
+
+  // Agrupar por Inglés y Español
+  const songsIng = sl.canciones.filter(id => SONG_MAP[id] && SONG_MAP[id].bc === 'ing');
+  const songsEsp = sl.canciones.filter(id => SONG_MAP[id] && SONG_MAP[id].bc === 'esp');
+
+  let html = `
+    <div class="top" style="margin-bottom:20px; padding:15px; display:block;">
+      <h2 style="color:var(--gold); font-size:1.3rem; margin-bottom:5px;">${sl.nombre}</h2>
+      <div style="font-size:.8rem; color:var(--sub);">${sl.fecha ? '📅 ' + sl.fecha + ' · ' : ''}${hechas} de ${total} listas (${pct}%)</div>
+    </div>
+  `;
+
+  if (songsIng.length > 0) {
+    html += `<div class="band-section"><div class="band-head ing">🇬🇧 INGLÉS (${songsIng.length})</div>${renderSongsList(songsIng, sl)}</div>`;
+  }
+  if (songsEsp.length > 0) {
+    html += `<div class="band-section"><div class="band-head esp">🇲🇽 ESPAÑOL (${songsEsp.length})</div>${renderSongsList(songsEsp, sl)}</div>`;
+  }
+
+  html += `
+    <div class="row" style="margin-top:14px">
+      <button class="btn btn-prim2" onclick="abrirPicker()">➕ Agregar canciones</button>
+      ${sl.tipo !== 'oficial' ? `<button class="btn btn-sec" style="background:#8b0000;color:#fff;" onclick="borrarSetlist()">🗑️ Borrar</button>` : ''}
+    </div>
+  `;
+
+  document.getElementById('detail-content').innerHTML = html;
+}
+
+function toggleCheck(songId){
+  const sl = getSL(currentSetlistId);
+  if (!sl) return;
+  if (sl.checks[songId]) delete sl.checks[songId];
+  else sl.checks[songId] = 1;
+  save();
+  renderDetail();
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PICKER Y MODALES
+   ═══════════════════════════════════════════════════════════ */
+function abrirNuevoSetlist(){
+  document.getElementById('ns-nombre').value = '';
+  document.getElementById('ns-fecha').value = '';
+  document.getElementById('ns-tipo').value = 'ensayo';
+  document.getElementById('modal-nuevo').classList.add('open');
+}
+
+function crearSetlist(){
+  const tipo = document.getElementById('ns-tipo').value;
+  const nombre = document.getElementById('ns-nombre').value.trim();
+  const fecha = document.getElementById('ns-fecha').value;
+
+  if (!nombre){ avisar('⚠️ Poné un nombre'); return; }
+  state.setlists.push({ id: 'sl-' + Date.now(), nombre, tipo, fecha, canciones: [], checks: {} });
+  save(); closeModal('modal-nuevo'); renderHome(); avisar('✅ Setlist creado');
+}
+
+let pickerSel = new Set();
+
+function abrirPicker(){
+  const sl = getSL(currentSetlistId);
+  if (!sl) return;
+  pickerSel = new Set(sl.canciones);
+  document.getElementById('picker-buscar').value = '';
+  renderPicker();
+  document.getElementById('modal-picker').classList.add('open');
+}
+
+function renderPicker(){
+  let html = '';
+  
+  const group = (title, bandCode) => {
+    const songs = CANCIONES.filter(s => s.bc === bandCode);
+    if(!songs.length) return '';
+    let gHtml = `<div style="font-size:.75rem; font-weight:900; color:var(--gold); margin:10px 0 5px;">${title}</div>`;
+    songs.forEach(s => {
+      const sel = pickerSel.has(s.id);
+      gHtml += `
+        <div class="song" style="padding:8px; margin-bottom:4px; cursor:pointer; ${sel ? 'border-color:var(--gold)' : ''}" onclick="togglePick('${s.id}')">
+          <div class="chk" style="border-color:var(--gold); ${sel ? 'background:var(--gold); color:#000;' : ''}">${sel ? '✓' : ''}</div>
+          <div class="song-info"><div class="song-t">${s.t}</div></div>
+        </div>
+      `;
+    });
+    return gHtml;
+  };
+
+  html += group('INGLÉS', 'ing');
+  html += group('ESPAÑOL', 'esp');
+
+  document.getElementById('picker-lista').innerHTML = html;
+}
+
+function togglePick(id){
+  if (pickerSel.has(id)) pickerSel.delete(id);
+  else pickerSel.add(id);
+  renderPicker();
+}
+
+function confirmarPicker(){
+  const sl = getSL(currentSetlistId);
+  if (!sl) return;
+  sl.canciones = CANCIONES.filter(s => pickerSel.has(s.id)).map(s => s.id);
+  save(); closeModal('modal-picker'); renderDetail(); avisar('✅ Guardado');
+}
+
+function borrarSetlist(){
+  const sl = getSL(currentSetlistId);
+  if (!sl || sl.tipo === 'oficial') return;
+  if (!confirm('¿Borrar este setlist?')) return;
+  state.setlists = state.setlists.filter(s => s.id !== sl.id);
+  save(); volverHome(); avisar('🗑️ Borrado');
+}
+
+/* ═══════════════════════════════════════════════════════════
+   UTILIDADES
+   ═══════════════════════════════════════════════════════════ */
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+function cambiarModo(modo){
+  state.modo = modo;
+  if(modo === 'dia'){
+    document.body.style.background = '#e6e0d2';
+    document.body.style.color = '#000';
+    document.querySelectorAll('.top, .sl-card, .song, .global').forEach(e => {
+      e.style.background = 'rgba(255,255,255,0.8)';
+      e.style.borderColor = '#d4af37';
+    });
+  } else {
+    document.body.style.background = 'linear-gradient(160deg, #0a0a0a 0%, #1a1510 50%, #0a0a0a 100%)';
+    document.body.style.color = 'var(--text)';
+    document.querySelectorAll('.top, .sl-card, .song, .global').forEach(e => {
+      e.style.background = 'var(--card)';
+      e.style.borderColor = 'var(--border)';
+    });
+  }
+  save();
+}
+
+// Input buscar en el picker
+document.getElementById('picker-buscar')?.addEventListener('input', e => {
+  const q = e.target.value.toLowerCase();
+  document.querySelectorAll('#picker-lista .song').forEach(el => {
+    el.style.display = el.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+});
+
+// Inicializar
+renderHome();
+</script>
+
+</body>
+</html>
