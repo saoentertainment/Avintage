@@ -307,7 +307,7 @@ const CANCIONES = [
   { id:'caifanes-la-negra-tomasa', t:'La Negra Tomasa', b:'CAIFANES', bc:'esp' },
   { id:'caifanes-te-lo-pido-por-favor', t:'Te Lo Pido Por Favor', b:'CAIFANES', bc:'esp' },
   { id:'caos-la-planta', t:'La Planta', b:'CAOS', bc:'esp' },
-  { id:'el-tri-ado', t:'Ado', b:'EL TRI', bc:'esp' },
+  { id:'el-tri-ADO', t:'ADO', b:'EL TRI', bc:'esp' },
   { id:'el-tri-triste-cancion', t:'Triste Cancion', b:'EL TRI', bc:'esp' },
   { id:'enanitos-verdes-lamento-boliviano', t:'Lamento Boliviano', b:'ENANITOS VERDES', bc:'esp' },
   { id:'enanitos-verdes-guitarras-blancas', t:'Guitarras Blancas', b:'ENANITOS VERDES', bc:'esp' },
@@ -503,10 +503,10 @@ function renderDetail(){
   `;
 
   if (songsIng.length > 0) {
-    html += `<div class="band-section"><div class="band-head ing">🇬🇧 INGLÉS (${songsIng.length})</div>${renderSongsList(songsIng, sl)}</div>`;
+    html += `<div class="band-section"><div class="band-head ing">INGLÉS (${songsIng.length})</div>${renderSongsList(songsIng, sl)}</div>`;
   }
   if (songsEsp.length > 0) {
-    html += `<div class="band-section"><div class="band-head esp">🇲🇽 ESPAÑOL (${songsEsp.length})</div>${renderSongsList(songsEsp, sl)}</div>`;
+    html += `<div class="band-section"><div class="band-head esp"ESPAÑOL (${songsEsp.length})</div>${renderSongsList(songsEsp, sl)}</div>`;
   }
 
   html += `
