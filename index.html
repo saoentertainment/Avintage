@@ -29,6 +29,7 @@
   --border:#3a3226;
   --ing:#8b0000;
   --esp:#b8860b;
+  --fem:#e83e8c;
 }
 
 html{-webkit-text-size-adjust:100%}
@@ -106,8 +107,9 @@ body{
   padding:10px 14px; border-radius:8px; margin-bottom:10px; font-weight:900; display:flex; justify-content:space-between; align-items:center;
   background: linear-gradient(90deg, rgba(212,175,55,.15), transparent); border-left: 3px solid var(--gold);
 }
-.band-head.ing{border-left-color: #cc3333;}
+.band-head.ing{border-left-color: #cc3333; background:linear-gradient(90deg, rgba(204,51,51,.15), transparent);}
 .band-head.esp{border-left-color: var(--esp);}
+.band-head.fem{border-left-color: var(--fem); background:linear-gradient(90deg, rgba(232,62,140,.16), transparent);}
 
 .song{
   display:flex; align-items:center; gap:10px; background:var(--card);
@@ -124,7 +126,7 @@ body{
 .song-t{font-size:.85rem;font-weight:800;color:#fff;}
 .song-b{font-size:.65rem;color:var(--sub);font-weight:700;}
 
-/* ══════ BOTONES DE ACCIÓN (AQUÍ ESTÁ LA MAGIA) ══════ */
+/* ══════ BOTONES DE ACCIÓN ══════ */
 .acts{display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end; max-width:180px;}
 .mini{
   width:30px;height:30px;border-radius:6px;border:1px solid var(--border);
@@ -136,6 +138,28 @@ body{
 .mini.guia { color: #00d9ff; border-color: #00d9ff; }
 .mini.sec  { color: #a855f7; border-color: #a855f7; }
 .mini.mp3  { color: #39ff88; border-color: #39ff88; }
+
+/* ══════ BUSCADOR, JUMPS Y TOP ══════ */
+.search-wrap{margin:0 0 12px;}
+.search-wrap input{
+  width:100%; padding:11px 14px; border-radius:10px; border:1px solid var(--border);
+  background:rgba(255,255,255,.05); color:var(--text); font-family:inherit; font-size:.9rem; outline:none;
+}
+.search-wrap input:focus{border-color:var(--gold); box-shadow:0 0 0 3px rgba(212,175,55,.15);}
+.jump-bar{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;}
+.jump-bar button{
+  flex:0 0 auto; padding:7px 12px; border-radius:20px; border:1px solid var(--border);
+  background:rgba(255,255,255,.04); color:var(--gold); font-weight:800; font-size:.72rem; cursor:pointer;
+}
+.jump-bar button:hover{background:var(--gold); color:#000; border-color:var(--gold);}
+
+.to-top{
+  position:fixed; right:16px; bottom:18px; width:44px; height:44px; border-radius:50%;
+  border:1px solid var(--gold); background:rgba(20,15,10,.92); color:var(--gold);
+  font-size:1.2rem; font-weight:900; display:none; place-items:center; cursor:pointer; z-index:900;
+  box-shadow:0 4px 16px rgba(0,0,0,.6);
+}
+.to-top.show{display:grid;}
 
 /* ══════ MODAL Y BOTONES GENERALES ══════ */
 .btn-prim{
@@ -181,6 +205,7 @@ body{
 <body>
 
 <div class="aviso" id="aviso">Listo</div>
+<button class="to-top" id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Volver arriba">↑</button>
 
 <div class="wrap">
   <!-- ══════ HOME ══════ -->
@@ -250,9 +275,10 @@ body{
   </div>
 </div>
 
+<script src="guias.js?v=1"></script>
 <script>
 /* ═══════════════════════════════════════════════════════════
-   CANCIONES · LISTA COMPLETA (80 TEMAS)
+   CANCIONES · LISTA COMPLETA + REPERTORIO MUJER
    ═══════════════════════════════════════════════════════════ */
 const CANCIONES = [
   // --- INGLÉS ---
@@ -337,13 +363,29 @@ const CANCIONES = [
   { id:'soda-stereo-persiana-americana', t:'Persiana Americana', b:'SODA STEREO', bc:'esp' },
   { id:'soda-stereo-musica-ligera', t:'Musica Ligera', b:'SODA STEREO', bc:'esp' },
   { id:'timbiriche-con-todos-menos-conmigo', t:'Con Todos Menos Conmigo', b:'TIMBIRICHE', bc:'esp' },
-  { id:'timbiriche-amame-hasta-con-los-dientes', t:'Amame Hasta Con Los Dientes', b:'TIMBIRICHE', bc:'esp' }
+  { id:'timbiriche-amame-hasta-con-los-dientes', t:'Amame Hasta Con Los Dientes', b:'TIMBIRICHE', bc:'esp' },
+
+  // --- REPERTORIO MUJER (11) ---
+  { id:'mujer-no-huyas-de-mi', t:'No Huyas De Mí', b:'MUJER', bc:'fem' },
+  { id:'mujer-loca', t:'Loca', b:'MUJER', bc:'fem' },
+  { id:'mujer-miralo-mirala', t:'Míralo Mírala', b:'MUJER', bc:'fem' },
+  { id:'mujer-sweet-child', t:'Sweet Child', b:'MUJER', bc:'fem' },
+  { id:'mujer-living-on-a-prayer', t:'Living On A Prayer', b:'MUJER', bc:'fem' },
+  { id:'mujer-i-love-rock-and-roll', t:'I Love Rock And Roll', b:'MUJER', bc:'fem' },
+  { id:'mujer-you-oughta-know', t:'You Oughta Know', b:'MUJER', bc:'fem' },
+  { id:'mujer-man-i-feel-like-a-woman', t:'Man! I Feel Like A Woman', b:'MUJER', bc:'fem' },
+  { id:'mujer-hit-me-with-your-best-shot', t:'Hit Me With Your Best Shot', b:'MUJER', bc:'fem' },
+  { id:'mujer-the-best', t:'The Best', b:'MUJER', bc:'fem' },
+  { id:'mujer-zombie', t:'Zombie', b:'MUJER', bc:'fem' }
 ];
 
 const SONG_MAP = {};
 CANCIONES.forEach(s => SONG_MAP[s.id] = s);
 
-const OFICIAL_IDS = CANCIONES.map(s => s.id);
+// El setlist oficial mantiene solo Inglés + Español (80 temas)
+const OFICIAL_IDS = CANCIONES.filter(s => s.bc !== 'fem').map(s => s.id);
+// Repertorio Mujer fijo
+const MUJER_IDS = CANCIONES.filter(s => s.bc === 'fem').map(s => s.id);
 
 /* ═══════════════════════════════════════════════════════════
    STATE
@@ -357,6 +399,10 @@ function initialState(){
       {
         id: 'oficial', nombre: 'Setlist Oficial', tipo: 'oficial', fecha: '',
         canciones: [...OFICIAL_IDS], checks: {}
+      },
+      {
+        id: 'mujer', nombre: 'Repertorio Mujer', tipo: 'otro', fecha: '',
+        canciones: [...MUJER_IDS], checks: {}
       }
     ]
   };
@@ -370,14 +416,30 @@ function load(){
     if (!raw) return initialState();
     const p = JSON.parse(raw);
     const base = initialState();
+    const setlists = Array.isArray(p.setlists) && p.setlists.length ? p.setlists : base.setlists;
+
+    // Migración: agregar Repertorio Mujer si no existe
+    if (!setlists.some(sl => sl.id === 'mujer')){
+      setlists.push({
+        id: 'mujer', nombre: 'Repertorio Mujer', tipo: 'otro', fecha: '',
+        canciones: [...MUJER_IDS], checks: {}
+      });
+    }
+
     return {
       modo: p.modo || 'noche',
-      setlists: Array.isArray(p.setlists) && p.setlists.length ? p.setlists : base.setlists
+      setlists: setlists
     };
   } catch(e){ return initialState(); }
 }
 
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+
+function esc(s){
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
 
 function avisar(txt){
   const el = document.getElementById('aviso');
@@ -397,12 +459,12 @@ function renderHome(){
   cont.innerHTML = state.setlists.map(sl => {
     const total = sl.canciones.length;
     const hechas = sl.canciones.filter(id => sl.checks[id]).length;
-    const emoji = sl.tipo === 'oficial' ? '🎯' : sl.tipo === 'show' ? '🎉' : '🎤';
+    const emoji = sl.tipo === 'oficial' ? '🎯' : sl.tipo === 'show' ? '🎉' : sl.tipo === 'otro' ? '🎵' : '🎤';
     return `
       <div class="sl-card" onclick="abrirSetlist('${sl.id}')">
         <div class="sl-icono">${emoji}</div>
         <div class="sl-info">
-          <div class="sl-nombre">${sl.nombre}</div>
+          <div class="sl-nombre">${esc(sl.nombre)}</div>
           <div class="sl-meta">${sl.fecha ? '📅 ' + sl.fecha + ' · ' : ''}${hechas} de ${total} listas</div>
         </div>
         <div class="sl-num">${total}</div>
@@ -424,9 +486,11 @@ function refreshGlobal(){
 }
 
 let currentSetlistId = null;
+let searchQuery = '';
 
 function abrirSetlist(id){
   currentSetlistId = id;
+  searchQuery = '';
   document.getElementById('view-home').hidden = true;
   document.getElementById('view-detail').hidden = false;
   renderDetail();
@@ -444,7 +508,7 @@ function volverHome(){
 function getSL(id){ return state.setlists.find(s => s.id === id); }
 
 /* ═══════════════════════════════════════════════════════════
-   RENDER DE CANCIONES CON TODOS LOS BOTONES
+   RENDER DE CANCIONES CON GUÍAS CONDICIONALES
    ═══════════════════════════════════════════════════════════ */
 function renderSongsList(songIds, sl){
   return songIds.map(id => {
@@ -452,29 +516,35 @@ function renderSongsList(songIds, sl){
     if (!s) return '';
     const on = !!sl.checks[id];
 
-    // Enlaces a YouTube automáticos (para que no tengas que llenar nada)
     const ytBase = 'https://www.youtube.com/results?search_query=';
     const linkOrig = ytBase + encodeURIComponent(s.b + ' ' + s.t + ' official audio');
     const linkSec  = ytBase + encodeURIComponent(s.b + ' ' + s.t + ' backing track');
-    
-    // Ruta de los archivos locales (tendrás que subir estas carpetas)
-    const linkBajo = `guias-bajo/${id}.html`;
-    const linkGuia = `guias/${id}.html`;
     const linkLetra = `letras/${id}.html`;
     const linkMp3 = `mp3/${id}.mp3`;
+
+    // Igual que DEVON: solo muestra el botón si la guía existe en GUIAS
+    const tieneBajo = typeof GUIAS !== 'undefined' && GUIAS[id] && GUIAS[id].includes('bajo');
+    const tieneGuia = typeof GUIAS !== 'undefined' && GUIAS[id] && GUIAS[id].includes('guia');
+
+    const btnBajo = tieneBajo
+      ? `<a class="mini bajo" href="guias-bajo/${id}.html" target="_blank" title="Guía de Bajo">🎸</a>`
+      : '';
+    const btnGuia = tieneGuia
+      ? `<a class="mini guia" href="guias/${id}.html" target="_blank" title="Guía de Canción">🎼</a>`
+      : '';
 
     return `
       <div class="song ${on ? 'listo' : ''}">
         <button class="chk ${on ? 'on' : ''}" onclick="toggleCheck('${id}')">${on ? '✓' : ''}</button>
         <div class="song-info">
-          <div class="song-t">${s.t}</div>
-          <div class="song-b">${s.b}</div>
+          <div class="song-t">${esc(s.t)}</div>
+          <div class="song-b">${esc(s.b)}</div>
         </div>
         <div class="acts">
           <a class="mini" href="${linkLetra}" target="_blank" title="Letra">📄</a>
-          <a class="mini bajo" href="${linkBajo}" target="_blank" title="Guía de Bajo">🎸</a>
-          <a class="mini guia" href="${linkGuia}" target="_blank" title="Guía Musical">🎼</a>
-          <a class="mini sec" href="${linkSec}" target="_blank" title="Secuencia">🎹</a>
+          ${btnBajo}
+          ${btnGuia}
+          <a class="mini sec" href="${linkSec}" target="_blank" title="Secuencia / Backing Track">🎹</a>
           <a class="mini" href="${linkOrig}" target="_blank" title="Video Original">▶</a>
           <a class="mini mp3" href="${linkMp3}" target="_blank" title="Descargar MP3">🎵</a>
         </div>
@@ -483,6 +553,9 @@ function renderSongsList(songIds, sl){
   }).join('');
 }
 
+/* ═══════════════════════════════════════════════════════════
+   RENDER DETALLE · SECCIONES + BUSCADOR + JUMP BUTTONS
+   ═══════════════════════════════════════════════════════════ */
 function renderDetail(){
   const sl = getSL(currentSetlistId);
   if (!sl){ volverHome(); return; }
@@ -491,32 +564,58 @@ function renderDetail(){
   const hechas = sl.canciones.filter(id => sl.checks[id]).length;
   const pct = total ? Math.round(hechas / total * 100) : 0;
 
-  // Agrupar por Inglés y Español
-  const songsIng = sl.canciones.filter(id => SONG_MAP[id] && SONG_MAP[id].bc === 'ing');
-  const songsEsp = sl.canciones.filter(id => SONG_MAP[id] && SONG_MAP[id].bc === 'esp');
+  const sections = [
+    { code:'ing', title:'INGLÉS', cls:'ing' },
+    { code:'esp', title:'ESPAÑOL', cls:'esp' },
+    { code:'fem', title:'MUJER', cls:'fem' }
+  ];
+
+  const presentSections = sections.map(sec => ({
+    ...sec,
+    songs: sl.canciones.filter(id => SONG_MAP[id] && SONG_MAP[id].bc === sec.code)
+  })).filter(sec => sec.songs.length > 0);
+
+  let jumpHtml = '<div class="jump-bar">';
+  presentSections.forEach(sec => {
+    jumpHtml += `<button onclick="irASeccion('sec-${sec.code}')">${sec.title}</button>`;
+  });
+  jumpHtml += `<button onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆️ Inicio</button></div>`;
 
   let html = `
     <div class="top" style="margin-bottom:20px; padding:15px; display:block;">
-      <h2 style="color:var(--gold); font-size:1.3rem; margin-bottom:5px;">${sl.nombre}</h2>
+      <h2 style="color:var(--gold); font-size:1.3rem; margin-bottom:5px;">${esc(sl.nombre)}</h2>
       <div style="font-size:.8rem; color:var(--sub);">${sl.fecha ? '📅 ' + sl.fecha + ' · ' : ''}${hechas} de ${total} listas (${pct}%)</div>
     </div>
+
+    <div class="search-wrap">
+      <input id="song-search" type="search" placeholder="🔍 Buscar canción en este setlist..." value="${esc(searchQuery)}" oninput="filtrarCanciones(this.value)">
+    </div>
+
+    ${jumpHtml}
   `;
 
-  if (songsIng.length > 0) {
-    html += `<div class="band-section"><div class="band-head ing">INGLÉS (${songsIng.length})</div>${renderSongsList(songsIng, sl)}</div>`;
-  }
-  if (songsEsp.length > 0) {
-    html += `<div class="band-section"><div class="band-head esp">ESPAÑOL (${songsEsp.length})</div>${renderSongsList(songsEsp, sl)}</div>`;
+  if (!presentSections.length) {
+    html += '<div style="text-align:center;padding:20px;color:var(--sub);">Sin canciones</div>';
+  } else {
+    presentSections.forEach(sec => {
+      html += `
+        <div class="band-section" id="sec-${sec.code}">
+          <div class="band-head ${sec.cls}">${sec.title} (${sec.songs.length})</div>
+          ${renderSongsList(sec.songs, sl)}
+        </div>
+      `;
+    });
   }
 
   html += `
     <div class="row" style="margin-top:14px">
       <button class="btn btn-prim2" onclick="abrirPicker()">➕ Agregar canciones</button>
-      ${sl.tipo !== 'oficial' ? `<button class="btn btn-sec" style="background:#8b0000;color:#fff;" onclick="borrarSetlist()">🗑️ Borrar</button>` : ''}
+      ${sl.tipo !== 'oficial' && sl.id !== 'mujer' ? `<button class="btn btn-sec" style="background:#8b0000;color:#fff;" onclick="borrarSetlist()">🗑️ Borrar</button>` : ''}
     </div>
   `;
 
   document.getElementById('detail-content').innerHTML = html;
+  applySearch();
 }
 
 function toggleCheck(songId){
@@ -526,6 +625,32 @@ function toggleCheck(songId){
   else sl.checks[songId] = 1;
   save();
   renderDetail();
+}
+
+/* ═══════════════════════════════════════════════════════════
+   BUSCADOR Y JUMP
+   ═══════════════════════════════════════════════════════════ */
+function filtrarCanciones(q){
+  searchQuery = q || '';
+  applySearch();
+}
+
+function applySearch(){
+  const q = searchQuery.trim().toLowerCase();
+  document.querySelectorAll('#detail-content .band-section').forEach(sec => {
+    let visibles = 0;
+    sec.querySelectorAll('.song').forEach(song => {
+      const match = !q || song.textContent.toLowerCase().includes(q);
+      song.style.display = match ? '' : 'none';
+      if (match) visibles++;
+    });
+    sec.style.display = visibles ? '' : 'none';
+  });
+}
+
+function irASeccion(id){
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
 }
 
 /* ═══════════════════════════════════════════════════════════
@@ -561,7 +686,7 @@ function abrirPicker(){
 
 function renderPicker(){
   let html = '';
-  
+
   const group = (title, bandCode) => {
     const songs = CANCIONES.filter(s => s.bc === bandCode);
     if(!songs.length) return '';
@@ -571,7 +696,7 @@ function renderPicker(){
       gHtml += `
         <div class="song" style="padding:8px; margin-bottom:4px; cursor:pointer; ${sel ? 'border-color:var(--gold)' : ''}" onclick="togglePick('${s.id}')">
           <div class="chk" style="border-color:var(--gold); ${sel ? 'background:var(--gold); color:#000;' : ''}">${sel ? '✓' : ''}</div>
-          <div class="song-info"><div class="song-t">${s.t}</div></div>
+          <div class="song-info"><div class="song-t">${esc(s.t)}</div></div>
         </div>
       `;
     });
@@ -580,6 +705,7 @@ function renderPicker(){
 
   html += group('INGLÉS', 'ing');
   html += group('ESPAÑOL', 'esp');
+  html += group('MUJER', 'fem');
 
   document.getElementById('picker-lista').innerHTML = html;
 }
@@ -599,7 +725,7 @@ function confirmarPicker(){
 
 function borrarSetlist(){
   const sl = getSL(currentSetlistId);
-  if (!sl || sl.tipo === 'oficial') return;
+  if (!sl || sl.tipo === 'oficial' || sl.id === 'mujer') return;
   if (!confirm('¿Borrar este setlist?')) return;
   state.setlists = state.setlists.filter(s => s.id !== sl.id);
   save(); volverHome(); avisar('🗑️ Borrado');
@@ -609,6 +735,7 @@ function borrarSetlist(){
    UTILIDADES
    ═══════════════════════════════════════════════════════════ */
 function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+
 function cambiarModo(modo){
   state.modo = modo;
   if(modo === 'dia'){
@@ -635,6 +762,14 @@ document.getElementById('picker-buscar')?.addEventListener('input', e => {
   document.querySelectorAll('#picker-lista .song').forEach(el => {
     el.style.display = el.textContent.toLowerCase().includes(q) ? '' : 'none';
   });
+});
+
+// Flechita volver arriba
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('toTop');
+  if (!btn) return;
+  if (window.scrollY > 300) btn.classList.add('show');
+  else btn.classList.remove('show');
 });
 
 // Inicializar
