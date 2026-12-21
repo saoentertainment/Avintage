@@ -1,0 +1,111 @@
+// ══════════════════════════════════════════════════════
+// 🎸 AVINTAGE · Guías de Bajo y Guías de Canción
+// ══════════════════════════════════════════════════════
+// Estructura:
+//   "id-cancion": ["bajo","guia"]
+//
+// - "bajo" → muestra botón 🎸 y abre:  guias-bajo/{id}.html
+// - "guia" → muestra botón 🎼 y abre:  guias/{id}.html
+//
+// Si todavía no tenés una guía, borrá esa palabra del array.
+// Ejemplo: "ac-dc-highway-to-hell": ["bajo"]
+// ══════════════════════════════════════════════════════
+
+const GUIAS = {
+  // --- INGLÉS ---
+  "ac-dc-highway-to-hell": ["bajo","guia"],
+  "al-corley-square-rooms": ["bajo","guia"],
+  "audioslave-like-a-stone": ["bajo","guia"],
+  "billy-idol-mony-mony": ["bajo","guia"],
+  "billy-idol-la-woman": ["bajo","guia"],
+  "billy-idol-its-my-life": ["bajo","guia"],
+  "creedence-have-you-ever-seen-the-rain": ["bajo","guia"],
+  "deep-purple-smoke-on-the-water": ["bajo","guia"],
+  "dire-straits-money-for-nothing": ["bajo","guia"],
+  "eric-clapton-cocaine": ["bajo","guia"],
+  "gary-moore-still-got-the-blues": ["bajo","guia"],
+  "greg-kihn-band-break-up-song": ["bajo","guia"],
+  "guns-and-roses-sweet-child-o-mine": ["bajo","guia"],
+  "ides-of-march-vehicle": ["bajo","guia"],
+  "jimi-hendrix-purple-haze": ["bajo","guia"],
+  "joan-jett-i-love-rock-and-roll": ["bajo","guia"],
+  "kiss-rock-and-roll-all-night": ["bajo","guia"],
+  "lenny-kravitz-again": ["bajo","guia"],
+  "lenny-kravitz-are-you-gonna-go-my-way": ["bajo","guia"],
+  "metallica-enter-sandman": ["bajo","guia"],
+  "pearl-jam-yellow-led-better": ["bajo","guia"],
+  "pink-floyd-another-brick-in-the-wall": ["bajo","guia"],
+  "poison-every-rose-has-its-thorn": ["bajo","guia"],
+  "queen-i-want-to-break-free": ["bajo","guia"],
+  "radiohead-creep": ["bajo","guia"],
+  "rob-thomas-santana-smooth": ["bajo","guia"],
+  "robbie-williams-angels": ["bajo","guia"],
+  "robbie-williams-feel": ["bajo","guia"],
+  "santana-europa": ["bajo","guia"],
+  "santana-evil-ways": ["bajo","guia"],
+  "simple-minds-dont-you": ["bajo","guia"],
+  "stepenwolf-born-to-be-wild": ["bajo","guia"],
+  "the-calling-wherever-you-will-go": ["bajo","guia"],
+  "the-cream-sunshine-of-your-love": ["bajo","guia"],
+  "the-doors-love-me-two-times": ["bajo","guia"],
+  "the-doors-road-house-blues": ["bajo","guia"],
+  "u2-one": ["bajo","guia"],
+  "u2-pride-in-the-name-of-love": ["bajo","guia"],
+  "u2-with-or-without-you": ["bajo","guia"],
+  "van-halen-you-really-got-me": ["bajo","guia"],
+  "whitesnake-is-this-love": ["bajo","guia"],
+  "zz-top-sharp-dressed-man": ["bajo","guia"],
+  "zz-top-la-grange": ["bajo","guia"],
+
+  // --- ESPAÑOL ---
+  "benny-ibarra-cielo": ["bajo","guia"],
+  "caifanes-aqui-no-es-asi": ["bajo","guia"],
+  "caifanes-no-dejes-que": ["bajo","guia"],
+  "caifanes-la-negra-tomasa": ["bajo","guia"],
+  "caifanes-te-lo-pido-por-favor": ["bajo","guia"],
+  "caos-la-planta": ["bajo","guia"],
+  "el-tri-ADO": ["bajo","guia"],
+  "el-tri-triste-cancion": ["bajo","guia"],
+  "enanitos-verdes-lamento-boliviano": ["bajo","guia"],
+  "enanitos-verdes-guitarras-blancas": ["bajo","guia"],
+  "enanitos-verdes-la-muralla": ["bajo","guia"],
+  "enanitos-verdes-tu-carcel": ["bajo","guia"],
+  "enanitos-verdes-luz-de-dia": ["bajo","guia"],
+  "erick-rubin-cuando-mueres-por-alguien": ["bajo","guia"],
+  "heroes-del-silencio-la-chispa-adecuada": ["bajo","guia"],
+  "heroes-del-silencio-maldito-duende": ["bajo","guia"],
+  "heroes-del-silencio-entre-dos-tierras": ["bajo","guia"],
+  "jarabe-de-palo-el-lado-oscuro": ["bajo","guia"],
+  "jarabe-de-palo-la-flaca": ["bajo","guia"],
+  "la-cuca-el-son-del-dolor": ["bajo","guia"],
+  "la-ley-el-duelo": ["bajo","guia"],
+  "la-maldita-vecindad-kumbala": ["bajo","guia"],
+  "la-union-lobo-hombre-en-paris": ["bajo","guia"],
+  "los-amantes-de-lola-beber-de-tu-sangre": ["bajo","guia"],
+  "mana-rayando-el-sol": ["bajo","guia"],
+  "mana-santana-corazon-espinao": ["bajo","guia"],
+  "miguel-mateos-cuando-seas-grande": ["bajo","guia"],
+  "miguel-mateos-es-tan-facil-romper-un-corazon": ["bajo","guia"],
+  "miguel-mateos-atado-a-un-sentimiento": ["bajo","guia"],
+  "miguel-rios-no-voy-en-tren": ["bajo","guia"],
+  "miguel-rios-santa-lucia": ["bajo","guia"],
+  "rostros-ocultos-el-final": ["bajo","guia"],
+  "santana-oye-como-va": ["bajo","guia"],
+  "soda-stereo-persiana-americana": ["bajo","guia"],
+  "soda-stereo-musica-ligera": ["bajo","guia"],
+  "timbiriche-con-todos-menos-conmigo": ["bajo","guia"],
+  "timbiriche-amame-hasta-con-los-dientes": ["bajo","guia"],
+
+  // --- REPERTORIO MUJER ---
+  "mujer-no-huyas-de-mi": ["bajo","guia"],
+  "mujer-loca": ["bajo","guia"],
+  "mujer-miralo-mirala": ["bajo","guia"],
+  "mujer-sweet-child": ["bajo","guia"],
+  "mujer-living-on-a-prayer": ["bajo","guia"],
+  "mujer-i-love-rock-and-roll": ["bajo","guia"],
+  "mujer-you-oughta-know": ["bajo","guia"],
+  "mujer-man-i-feel-like-a-woman": ["bajo","guia"],
+  "mujer-hit-me-with-your-best-shot": ["bajo","guia"],
+  "mujer-the-best": ["bajo","guia"],
+  "mujer-zombie": ["bajo","guia"]
+};
